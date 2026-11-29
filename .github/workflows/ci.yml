@@ -15,7 +15,7 @@ permissions:
 
 # 3. Environment variables
 env:
-  JAVA_VERSION: '17'
+  JAVA_VERSION: '21'
   DOCKER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/springboot-inventory-reservation
 jobs:
   build-and-deploy:
@@ -33,7 +33,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
           cache: maven
 
       # 6. Maven build
