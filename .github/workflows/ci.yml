@@ -4,7 +4,7 @@ name: Spring Boot CI-CD Pipeline
 # 1. Trigger pipeline automatically from main branch
 on:
   push:
-    branches:
+    branches: 
       - main
 
   workflow_dispatch:
