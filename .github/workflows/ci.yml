@@ -47,18 +47,14 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # 8. Docker build and push
-      - name: Docker Build and Push
-        uses: docker/build-push-action@v6
-        with:
-          context:
-          file: ./Dockerfile
-          push: true
-          tags: |
-            ${{ env.DOCKER_IMAGE }}:${{ github.sha }}
-            ${{ env.DOCKER_IMAGE }}:latest
+       # Build Docker Image
+      - name: Docker Build
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/springboot-inventory-reservation:v1 .
 
-      
-
-            echo "Deployment completed"
+      # 4. Push Docker Image
+      - name: Docker Push
+        run: |
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/springboot-inventory-reservation:v1 
+                echo "Deployment completed"
             docker ps
